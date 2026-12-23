@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Recibir devoluciones</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1620);--ink:light-dark(#0a2233,#eef5fa);--mut:light-dark(#4d6272,#a3b7c6);--line:light-dark(#d3dee6,#27394a);--soft:light-dark(#eef5fa,#13222f);--azul:light-dark(#0078c2,#0069aa);--bad:light-dark(#b8240e,#ff8f7a);
+--tit:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--lado:max(16px,4vw,calc((100vw - 1240px)/2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+p,h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1.5px solid var(--ink);background:none;border-radius:8px;padding:8px 16px;font-weight:600}
+button.lnk{border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+input,select{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px}
+:focus-visible{outline:3px solid #fbb900;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px var(--lado)}
+.top img{height:40px;display:block}.top h1{font:600 19px/1.2 Barlow,Arial,sans-serif;border-left:1.5px solid var(--line);padding-left:18px;margin-right:auto}
+#lee{background:var(--azul);color:#fff;padding:clamp(20px,3vw,36px) var(--lado);display:grid;gap:18px}
+#lee label,#lee .t{display:block;font:700 clamp(26px,3vw,36px)/1.05 var(--tit);margin-bottom:10px}
+#cod,#nom,#pw{width:100%;min-height:72px;font:600 clamp(24px,3vw,34px)/1.1 var(--tit);background:#fff;color:#0a2233;border:0;padding:8px 20px;border-radius:10px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.fila button{background:#fbb900;color:#0a2233;border:0;min-width:120px;border-radius:10px}
+#pist{position:relative}#tecla{display:none}@media(pointer:coarse){#tecla{display:block;margin-top:10px;border-color:#fff;width:100%}}
+#res{border-radius:10px;background:#fff;color:#0a2233;padding:clamp(18px,2.4vw,30px);min-height:190px;display:grid;align-content:center;gap:4px}
+#res h2{font:700 clamp(34px,5vw,60px)/1 var(--tit)}#res .p{font:600 clamp(22px,2.6vw,32px)/1.15 var(--tit);margin-top:8px}#res p{font-size:18px}
+#res.ok{background:#0b7a24;color:#fff}#res.ojo{background:#fbb900;color:#0a2233}#res.mal{background:#b8240e;color:#fff}#res.ya{background:#0a2233;color:#fff}
+#res .op{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#res button{border-color:currentColor}
+#aviso{background:#fbb900;color:#0a2233;padding:10px var(--lado);font-weight:600}
+nav{display:flex;gap:4px;padding:18px var(--lado) 0;border-bottom:1.5px solid var(--line);overflow-x:auto}
+nav button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:var(--mut)}nav button[aria-pressed=true]{border-color:var(--azul);color:var(--ink)}nav b{font:700 22px/1 var(--tit);margin-left:6px}
+main{padding:22px var(--lado) 60px}main h3{font:700 26px/1.1 var(--tit);margin:30px 0 4px}main h3:first-child{margin-top:0}
+.mut,small{color:var(--mut)}small{display:block;font-size:14px}.bad{color:var(--bad);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.row button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:var(--mut);font-weight:500}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td b{white-space:nowrap}td button{min-height:36px}
+.vacio{background:var(--soft);border-radius:10px;padding:28px;font-size:18px}
+@media(max-width:640px){.top{padding-block:8px;gap:4px 12px}.top img{height:26px}.top h1{font-size:16px}#yo{font-size:14px}#lee{padding-block:14px;gap:12px}#lee label{font-size:22px;margin-bottom:6px}#cod,#nom,#pw{min-height:54px;padding-inline:14px}#cod::placeholder{font-size:20px}#res{min-height:170px;padding:16px}nav{padding-top:8px}nav button{padding-inline:8px;font-size:15px}nav b{font-size:19px;margin-left:4px}.top h1{border:0;padding:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--mut)}.stack td:empty{display:none}}
+</style></head><body>
+<header class="top"><img src="fuxion.png" alt="FuXion"><h1>Recibir devoluciones</h1><span id="yo" hidden><span id="yoN"></span> <button class="lnk" id="cambia" type="button">Cambiar</button></span></header>
+<p id="aviso" role="status">Cargando los pedidos…</p>
+<section id="lee">
+<form id="puerta" hidden><label for="pw">Contraseña del equipo</label><div class="fila"><input id="pw" type="password" autocomplete="current-password"><button id="entra">Entrar</button></div><p id="pwE" role="alert"></p></form>
+<form id="quien" hidden><label for="nom">¿Quién recibe?</label><div class="fila"><input id="nom" maxlength="40" autocomplete="off" placeholder="Tu nombre"><button>Empezar</button></div></form>
+<form id="pist"><label for="cod">Pistolea la caja</label><input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Guía o número de pedido"><button type="button" id="tecla">Escribir a mano</button></form>
+<div id="res" role="status" aria-live="assertive"><h2>Listo para leer</h2><p>Si la etiqueta no se puede leer, escribe la guía o el pedido y presiona Enter.</p></div>
+</section>
+<nav aria-label="Listas"><button type="button" data-v="rec">Recibidas hoy<b id="n-rec"></b></button><button type="button" data-v="fal">Faltan llegar<b id="n-fal"></b></button><button type="button" data-v="acl">Por aclarar<b id="n-acl"></b></button></nav>
+<main id="main"></main>
+<script src="buscar.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),B=Buscar,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const ld=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`},fch=f=>f?f.slice(8,10)+'/'+f.slice(5,7):'',hora=t=>new Date(t).toLocaleTimeString('es-PE',{hour:'numeric',minute:'2-digit'});
+const dias=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+let m=null,abiertos=[],porK=new Map(),meta=null,rec={},recOk=false,vista='rec',cual='',dia='hoy',ult=null,cola=[];
+let pend=mem.get('rd-pend',{}),yo=mem.get('rd-yo','');
+const todas=()=>Object.fromEntries(Object.entries({...rec,...pend}).filter(([,d])=>!d.quitar)),nomC=c=>B.COU[c]||'Sin courier';
+
+/* ---------- lectura ---------- */
+let ctx;const suena=(...n)=>{try{ctx??=new AudioContext();ctx.resume();n.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.16;o.frequency.value=f;o.type='square';g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.15)})}catch{}};
+const TONO={ok:[1320],ojo:[660,660],mal:[220,220,220],ya:[440]};
+function muestra(c,t,f,txt,op=''){$('res').className=c;$('res').innerHTML=`<h2>${esc(t)}</h2>${f?`<p class="p">${f[1]?'Pedido '+esc(f[1]):esc(B.guia(f[0]))} · ${esc(nomC(f[3]))}</p><p>${esc([f[1]?B.guia(f[0]):'',f[6],f[7]].filter(Boolean).join(' · '))}</p>`:''}${txt.map(x=>`<p>${esc(x)}</p>`).join('')}${op?`<div class="op">${op}</div>`:''}`}
+const filaDe=(k,d)=>porK.get(k)||[d.k||'',d.p||'',[],d.co||'',d.st||'',d.fe||'',d.cl||''];
+function leer(cod){
+  cod=cod.trim().slice(0,200);const k0=B.clave(cod);if(!k0)return;
+  if(k0.length<4){suena(...TONO.mal);return muestra('mal','Código incompleto',null,[`Leí «${cod}». Vuelve a pistolear la caja.`])}
+  if(!m||!recOk){cola.push(cod);return muestra('','Espera un momento',null,[`Estoy cargando los pedidos. Guardo «${cod}» apenas termine.`])}
+  if(ult&&ult.k0===k0&&Date.now()-ult.t<2500){ult.t=Date.now();return} // la pistola leyó dos veces la misma caja
+  const l=B.buscar(m,cod),T=todas();
+  const vj=!l.length&&B.vieja(cod);if(vj){const id='SIN-'+B.clave(vj.g),ya=T[id],f=[B.clave(vj.g),'',[],vj.co];ult={k0,t:Date.now(),id};if(!ya)guarda(id,{k:'',c:cod,p:'',g:vj.g,co:vj.co,st:'viejo',fe:'',cl:''});suena(...TONO[ya?'ya':'ok']);
+    return muestra(ya?'ya':'ok',ya?'Ya estaba recibida':'Recibida: salida antigua',f,[ya?`La registró ${ya.por||'alguien'} el ${fch(ld(ya.at))}, ${hora(ya.at)}`:'Salió antes de noviembre, por eso el panel no tiene su pedido.'])}
+  if(!l.length){const id='SIN-'+k0.slice(0,80),ya=T[id];ult={k0,t:Date.now(),id};if(!ya)guarda(id,{k:'',c:cod,p:'',g:'',co:'',st:'',fe:'',cl:''});suena(...TONO.mal);return muestra('mal','No encontré este código',null,[`Leí «${cod}».`,ya?'Ya estaba anotado en «Por aclarar».':'Quedó anotado en «Por aclarar». Separa la caja para revisarla.'])}
+  const f=l[0],exacta=f[0].replace(/^LI-/,'')===k0||f[2].includes(k0),otras=exacta?[]:l.slice(1,5),ya=T[f[0]];ult={k0,t:Date.now(),id:f[0],cod,l};
+  if(!ya)guarda(f[0],reg(f,cod));
+  pinta1(f,otras,ya);
+}
+const reg=(f,cod)=>({k:f[0],c:cod,p:f[1],g:B.guia(f[0]),co:f[3],st:f[4],fe:f[5],cl:f[6]||''});
+function pinta1(f,otras,ya){
+  const op=otras.map(o=>`<button type="button" data-otra="${esc(o[0])}">Es ${esc(B.guia(o[0]))} (${esc(nomC(o[3]))}, ${esc((B.ESTADO[o[4]]||o[4]).toLowerCase())})</button>`).join(''),x=otras.length?['Este pedido salió más de una vez. Si la etiqueta muestra otra guía, elígela:']:[];
+  if(ya){suena(...TONO.ya);return muestra('ya','Ya estaba recibida',f,[`La registró ${ya.por||'alguien'} el ${fch(ld(ya.at))}, ${hora(ya.at)}`,...x],op)}
+  const a=B.alerta(f[4]),li=/^li/.test(f[4]);
+  suena(...TONO[a?'ojo':'ok']);muestra(a?'ojo':'ok',li?'Recibida: logística inversa':f[4]==='ant'?'Recibida: primera salida':a?'Recibida, con aviso':'Recibida',f,[...((li||f[4]==='ant')&&f[8]?[f[8]]:[]),...(a?[`${nomC(f[3])} ${a}${f[4]==='entregado'&&f[5]?' el '+fch(f[5]):''}. Quedó en «Por aclarar».`]:[]),...x],op);
+}
+
+/* ---------- guardar: primero en este equipo y luego en la base, para no perder nada si se cae la red ---------- */
+let subiendo=false,otra=false;
+function guarda(id,d){pend[id]={...d,at:Date.now(),por:yo};mem.set('rd-pend',pend);pintar();subir()}
+async function subir(){
+  if(!api)return;if(subiendo){otra=true;return}subiendo=true;otra=false;const env={...pend};let mal='';
+  try{const r=await fetch(api.url,{method:'POST',body:JSON.stringify({clave:api.clave,ops:Object.entries(env).map(([id,d])=>d.quitar?{op:'quitar',id}:{op:'poner',id,d:{...d,cl:undefined}})}),signal:AbortSignal.timeout?.(30000)}),j=await r.json();if(!j.ok)throw Error(j.error);
+    for(const id in env)if(pend[id]===env[id])delete pend[id];mem.set('rd-pend',pend);rec=Object.fromEntries(j.filas);mem.set('rd-rec',rec);recOk=true}
+  catch(e){mal=e.message||'red'}
+  subiendo=false;const n=Object.keys(pend).length;
+  if(mal){avisoRed=true;aviso(n?`Sin conexión con el guardado: ${n===1?'1 cambio está guardado':n+' cambios están guardados'} solo en este equipo. Sigo intentando.`:'Sin conexión con el guardado. Puedes seguir pistoleando: se envía cuando vuelva.')}
+  else{if(avisoRed)aviso('');avisoRed=false;if(otra)subir()}
+  if(m)pintar();
+}
+let avisoRed=false;setInterval(()=>{if(Object.keys(pend).length)subir()},12000);addEventListener('online',()=>subir());
+async function quita(id){const d=todas()[id];if(!d)return;if(!api)delete pend[id];else pend[id]={quitar:1};mem.set('rd-pend',pend);ult=null;pintar();subir();return d}
+const aviso=t=>{$('aviso').hidden=!t;$('aviso').textContent=t};
+
+/* ---------- listas ---------- */
+const tabla=(cab,filas)=>`<table class="stack"><thead><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f=>`<tr>${f.map((c,i)=>`<td data-l="${cab[i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const ped=(p,g)=>`<b>${esc(p||'Sin pedido')}</b><small>${esc(g)}</small>`,vacio=t=>`<p class="vacio">${t}</p>`;
+let copia='';
+function pintar(){
+  const T=todas(),L=Object.entries(T).sort((a,b)=>b[1].at-a[1].at),hoy=ld(Date.now()),deHoy=L.filter(([,d])=>ld(d.at)===hoy);
+  const falta=abiertos.filter(f=>f[4]==='pd'&&f[9]&&!T[f[0]]).sort((a,b)=>a[5]<b[5]?-1:1);
+  const sinId=L.filter(([,d])=>!d.k&&d.st!=='viejo'&&!(m&&B.buscar(m,d.c).length)),raras=L.filter(([,d])=>d.k&&B.alerta(filaDe(d.k,d)[4])),noLlego=meta?abiertos.filter(f=>f[4]==='devuelto'&&f[5]>=meta.desde&&!T[f[0]]):[];
+  $('n-rec').textContent=recOk?deHoy.length:'';$('n-fal').textContent=meta?falta.length:'';$('n-acl').textContent=meta&&recOk?sinId.length+raras.length+noLlego.length:'';
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===vista));
+  let h='';
+  if(!meta||!recOk)h='';
+  else if(vista==='rec'){
+    const V=dia==='hoy'?deHoy:dia==='7'?L.filter(([,d])=>dias(ld(d.at),hoy)<7):L;
+    copia=[['Pedido','Guía','Courier','Cliente','Estado del courier al recibir','Fecha','Hora','Recibió','Código leído'],...V.map(([,d])=>[d.p,d.g,B.COU[d.co]||'',d.cl||porK.get(d.k)?.[6]||'',B.ESTADO[d.st]||'Sin identificar',ld(d.at),hora(d.at),d.por,d.c])].map(r=>r.map(x=>String(x??'').replace(/[\t\n]/g,' ').replace(/^(?=[=+@-])/,"'")).join('\t')).join('\n');
+    h=`<div class="row"><select id="dia" aria-label="Periodo">${[['hoy','Hoy'],['7','Últimos 7 días'],['todo','Todas']].map(([v,t])=>`<option value="${v}"${v===dia?' selected':''}>${t}</option>`).join('')}</select>${V.length?'<button type="button" id="cop">Copiar para Excel</button>':''}</div>`+
+    (V.length?tabla(['Pedido','Cliente','Courier','Recibida',''],V.slice(0,300).map(([id,d])=>[d.k||d.st==='viejo'?ped(d.p,d.g):`<b>${esc(d.c)}</b><small class="bad">Sin identificar</small>`,esc(d.cl||porK.get(d.k)?.[6]),d.co?esc(nomC(d.co)):'',`${dia==='hoy'?'':fch(ld(d.at))+' '}${hora(d.at)}<small>${id in pend?api?'Guardando…':'Solo en este equipo':esc(d.por)}</small>`,`<button type="button" class="lnk" data-quita="${esc(id)}">Deshacer</button>`])):vacio('Todavía no hay cajas recibidas. Pistolea la primera.'));
+  }else if(vista==='fal'){
+    const n={};for(const f of falta)n[f[3]]=(n[f[3]]||0)+1;const V=falta.filter(f=>!cual||f[3]===cual);
+    h=`<div class="row">${[['','Todos',falta.length],...Object.keys(B.COU).map(c=>[c,B.COU[c],n[c]||0])].map(([c,t,x])=>`<button type="button" data-c="${c}" aria-pressed="${c===cual}">${esc(t)} ${x}</button>`).join('')}</div>`+
+    (V.length?tabla(['Pedido','Cliente','Courier','En devolución desde','Motivo'],V.map(f=>[ped(f[1],B.guia(f[0])),`${esc(f[6])}<small>${esc(f[7])}</small>`,esc(nomC(f[3])),f[5]?`${fch(f[5])}<small>${dias(f[5],hoy)===1?'hace 1 día':'hace '+dias(f[5],hoy)+' días'}</small>`:'Sin fecha',esc(f[8])])):vacio('No falta ninguna devolución.'));
+  }else{
+    const s=[];
+    if(raras.length)s.push('<h3>Llegaron y el courier no lo sabe</h3><p class="mut">Pídele que corrija el estado.</p>'+tabla(['Pedido','Courier','Qué dice el courier','Recibida'],raras.map(([,d])=>{const f=filaDe(d.k,d);return[ped(d.p,d.g),esc(nomC(d.co)),`${esc(B.ESTADO[f[4]]||f[4])}${f[5]?' '+fch(f[5]):''}`,`${fch(ld(d.at))} ${hora(d.at)}<small>${esc(d.por)}</small>`]})));
+    if(noLlego.length)s.push(`<h3>El courier dice que los devolvió y no se han pistoleado</h3><p class="mut">Devoluciones desde el ${fch(meta.desde)}. Si no están en planta, reclámalas.</p>`+tabla(['Pedido','Cliente','Courier','Dice que volvió'],noLlego.map(f=>[ped(f[1],B.guia(f[0])),esc(f[6]),esc(nomC(f[3])),fch(f[5])])));
+    if(sinId.length)s.push('<h3>Códigos sin identificar</h3><p class="mut">No aparecen en los pedidos cargados. Puede ser una etiqueta de otra cosa o una salida que todavía no se carga.</p>'+tabla(['Código','Leído',''],sinId.map(([id,d])=>[`<b style="white-space:normal;overflow-wrap:anywhere">${esc(d.c)}</b>`,`${fch(ld(d.at))} ${hora(d.at)}<small>${esc(d.por)}</small>`,`<button type="button" class="lnk" data-quita="${esc(id)}">Quitar</button>`])));
+    h=s.join('')||vacio('Todo cuadra: no hay nada por aclarar.');
+  }
+  if(meta)h+=`<p class="mut" style="margin-top:22px">Estados de los couriers al ${fch(ld(meta.at))}, ${hora(meta.at)}</p>`;
+  const a=document.activeElement?.id;if(a!=='dia'||!$('dia'))$('main').innerHTML=h;
+}
+
+/* ---------- datos ----------
+   datos.json va cifrado con la contraseña del equipo (mismo formato que la página de consulta). La llave abierta queda en este equipo, sin poder copiarse, para no pedir la contraseña cada vez. */
+const de64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),RSA={name:'RSA-OAEP',hash:'SHA-256'};
+const caja=f=>new Promise((ok,no)=>{const r=indexedDB.open('recibir',1);r.onupgradeneeded=()=>r.result.createObjectStore('l');r.onerror=()=>no(r.error);r.onsuccess=()=>{const q=f(r.result.transaction('l','readwrite').objectStore('l'));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}});
+async function llaveDe(a,pw){
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:de64(a.salt),iterations:a.vueltas},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim().normalize('NFC')),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+  return crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(a.iv)},k,de64(a.priv)),RSA,false,['decrypt']);
+}
+async function abrir(X,priv){
+  const k=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt(RSA,priv,de64(X.k)),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:de64(X.iv)},k,de64(X.d));
+  return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+let X=null,priv=null,api=null;
+const baja=async()=>{const r=await fetch('datos.json',{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
+function usar(o){api=o.api;const l=Object.values(o.bloques);m=B.indice(l);porK=new Map(l.flat().map(f=>[f[0],f]));abiertos=o.bloques.abiertos||[];meta=o;listo()}
+async function listo(){
+  if(!api)recOk=true;
+  if(!recOk)await subir(true);
+  if(!recOk){rec=mem.get('rd-rec',{});recOk=true}
+  if(!avisoRed)aviso(api?'':'Modo de prueba: lo que pistolees queda guardado solo en este equipo y se enviará cuando se conecte el guardado.');
+  pintar();if(yo)$('cod').focus();for(const c of cola.splice(0))leer(c);
+}
+async function abre(){
+  aviso('Cargando los pedidos…');quien();
+  try{X=await baja()}catch{return aviso('No pude traer los pedidos. Revisa el wifi y vuelve a abrir la página.')}
+  try{const g=await caja(s=>s.get('priv'));if(g?.de===X.a.priv)priv=g.k}catch{}
+  if(priv)try{usar(await abrir(X,priv))}catch{priv=null}
+  aviso(priv?$('aviso').textContent:'');if(priv&&$('aviso').textContent==='Cargando los pedidos…')aviso('');quien();
+}
+// Estados nuevos de los couriers sin volver a abrir la página.
+let mirado=Date.now();async function renueva(){if(!priv||document.hidden||Date.now()-mirado<9e5)return;mirado=Date.now();try{const n=await baja();if(n.at===X.at)return;if(n.a.priv!==X.a.priv)return location.reload();X=n;usar(await abrir(X,priv))}catch{}}
+setInterval(renueva,6e4);document.addEventListener('visibilitychange',()=>{renueva();if(!document.hidden)subir(true)});setInterval(()=>{if(!document.hidden)subir(true)},6e4);
+$('puerta').onsubmit=async e=>{e.preventDefault();const b=$('entra'),pw=$('pw').value;if(!pw||b.disabled)return;b.disabled=true;b.textContent='Abriendo…';$('pwE').textContent='';
+  try{priv=await llaveDe(X.a,pw)}catch{$('pwE').textContent='Esa no es la contraseña. Es la misma del link del equipo.'}
+  b.disabled=false;b.textContent='Entrar';if(!priv)return $('pw').select();$('pw').value='';
+  try{await caja(s=>s.put({de:X.a.priv,k:priv},'priv'))}catch{}quien();usar(await abrir(X,priv))};
+function quien(){$('puerta').hidden=!X||!!priv;if(!priv){$('quien').hidden=$('pist').hidden=$('res').hidden=$('yo').hidden=document.querySelector('nav').hidden=true;if(X)$('pw').focus();return}document.querySelector('nav').hidden=false;$('quien').hidden=!!yo;$('pist').hidden=$('res').hidden=!yo;$('yo').hidden=!yo;$('yoN').textContent='Recibe: '+yo;(yo?$('cod'):$('nom')).focus()}
+
+/* ---------- eventos ---------- */
+$('quien').onsubmit=e=>{e.preventDefault();const v=$('nom').value.trim();if(!v)return $('nom').focus();yo=v;mem.set('rd-yo',yo);quien()};
+$('cambia').onclick=()=>{$('nom').value='';yo='';quien()};
+// En el lector (pantalla táctil) el teclado no se abre solo: taparía el resultado. Se pide con el botón y se vuelve a guardar al enviar.
+const tactil=matchMedia('(pointer:coarse)').matches,teclado=si=>{if(!tactil)return;$('cod').inputMode=si?'text':'none';$('tecla').textContent=si?'Volver a pistolear':'Escribir a mano'};teclado(false);
+$('tecla').onclick=()=>{const si=$('cod').inputMode==='none';$('cod').value='';$('cod').blur();teclado(si);$('cod').focus()};
+const envia=()=>{const v=$('cod').value;if(tactil&&$('cod').inputMode==='text'){$('cod').blur();teclado(false);$('cod').focus()}$('cod').value='';ini=0;leer(v)};let ini=0,auto;
+$('pist').onsubmit=e=>{e.preventDefault();envia()};
+$('cod').onkeydown=e=>{if(e.key==='Tab'&&$('cod').value){e.preventDefault();envia()}};
+// Pistolas que no mandan Enter: si el código entró de golpe, mucho más rápido que a mano, se envía solo.
+$('cod').oninput=()=>{const n=$('cod').value.length,t=performance.now();clearTimeout(auto);if(n<=1||!ini)ini=t;if(n>=7&&(t-ini)/n<35)auto=setTimeout(()=>{if($('cod').value.length===n)envia()},180)};
+addEventListener('keydown',e=>{if(yo&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT/.test(e.target.tagName))$('cod').focus()},true);
+$('res').onclick=async e=>{const k=e.target.dataset?.otra;if(!k||!ult?.l)return;const u=ult,f=u.l.find(x=>x[0]===k),T=todas();$('cod').focus();if(T[k])return pinta1(f,[],T[k]);
+  const d=T[u.id];if(d&&d.c===u.cod&&Date.now()-d.at<6e5&&await quita(u.id)===false)return;guarda(k,reg(f,u.cod));ult={...u,id:k,t:Date.now()};pinta1(f,u.l.filter(x=>x!==f).slice(0,4))};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){vista=b.dataset.v;pintar();if(yo)$('cod').focus()}};
+$('main').onchange=e=>{if(e.target.id==='dia'){dia=e.target.value;e.target.blur();pintar();if(yo)$('cod').focus()}};
+$('main').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c!=null){cual=b.dataset.c;pintar()}
+  if(b.dataset.quita){b.disabled=true;const d=await quita(b.dataset.quita);if(d)muestra('','Se quitó',null,[`${d.p?'Pedido '+d.p:d.c} ya no figura como recibido. Si fue un error, pistoléalo otra vez.`])}
+  if(b.id==='cop')try{await navigator.clipboard.writeText(copia);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar para Excel',2000)}catch{b.textContent='No se pudo copiar'}
+  if(yo)$('cod').focus()};
+abre();
+}
+</script></body></html>
